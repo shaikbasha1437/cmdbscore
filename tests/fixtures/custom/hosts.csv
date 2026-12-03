@@ -1,0 +1,13 @@
+Hostname,Class,Serial,IP,MAC,Status,Last Seen,Owner,Group,Domain,Svc Tier
+payments-api-01,Linux Server,SER-1001,192.0.2.21,00:00:5E:00:53:21,Live,2026-11-28T09:15:00Z,Avery Stone,Platform,example.com,gold
+payments-api-02,Linux Server,SER-1002,192.0.2.22,00:00:5E:00:53:22,Live,2026-11-29 11:00:00,Avery Stone,Platform,example.com,gold
+payments-api-o1,Linux Server,SER-1003,192.0.2.23,00:00:5E:00:53:23,Live,2026-11-29 11:00:00,Avery Stone,Platform,example.com,
+payments-api-01,Linux Server,SER-1004,2001:db8::24,0000.5e00.5324,Live,2026-11-29 11:00:00,,Platform,example.com,silver
+ledger-db-main,Database,SER-1001,fe80::1,00-00-5E-00-53-26,Decom,2026-02-01,,,example.com,
+ledger-db-main2,Database,N/A,198.51.100.7,00:00:5E:00:53:27,Live,2026-11-30 23:59:59,Jordan Reyes,DBA,,gold
+ledger-db-mian,Database,SER-1007,198.51.100.8,zz:00:5E:00:53:28,Flying,not-a-date,Jordan Reyes,DBA,,gold
+batch-runner,Linux Server,SER-1008,127.0.0.1,01:00:5E:00:53:29,Live,2027-01-15 00:00:00,Quinn Foster,Data,example.com,bronze
+batch-runner.example.com,Linux Server,SER-1009,198.51.100.9,00:00:5E:00:53:2A,Retired,2019-01-01 00:00:00,Quinn Foster,Data,,
+new CI,Linux Server,,,,Live,,Riley Chen,,example.com,
+edge-cache-01,Linux Server,SER-1011,0.0.0.0,00:00:5E:00:53:2C,Live,2026-10-01 00:00:00,Riley Chen,Platform,example.com,silver
+"edge, ""cache"" 02",Linux Server,SER-1012,198.51.100.12,00:00:5E:00:53:2D,Live,2026-12-01 08:00:00,Riley Chen,Platform,example.com,silver

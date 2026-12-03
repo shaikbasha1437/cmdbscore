@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cmdbscore — score the health of a CMDB export</title>
+  <meta name="description" content="Drop CSV or JSON exports of CMDB configuration items and see completeness, duplicates, staleness, orphans and correctness scores plus the failing CIs. Everything runs in your browser.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <h1>cmdbscore</h1>
+        <p class="tag">Score the health of a CMDB export and get a fix list</p>
+        <p class="lead">
+          Add CSV or JSON exports of configuration items (and, optionally, the relationships table).
+          You get an overall score, scores per dimension and per class, and every failing CI with
+          the reason. <strong>All processing happens in this page. Your files are never uploaded
+          and nothing is sent anywhere.</strong> The built-in sample is entirely made up.
+        </p>
+      </div>
+      <nav class="links" aria-label="Project links">
+        <a href="https://github.com/shaikbasha1437/cmdbscore">GitHub</a>
+        <a href="https://github.com/shaikbasha1437/cmdbscore#readme">Quick start</a>
+        <a href="https://github.com/shaikbasha1437/cmdbscore#how-scores-are-calculated">Scoring formulas</a>
+      </nav>
+    </header>
+
+    <section class="panel" aria-labelledby="add-heading">
+      <h2 id="add-heading">1. Add exports</h2>
+      <div class="add-grid">
+        <div>
+          <label class="drop" id="drop" for="file-input">
+            <strong>Drop CSV or JSON files here</strong>
+            <span>or click to choose several files at once</span>
+            <input id="file-input" type="file" accept=".csv,.json,text/csv,application/json" multiple>
+          </label>
+          <div class="actions">
+            <button type="button" class="primary" id="load-sample">Load the sample export</button>
+            <button type="button" class="ghost" id="clear-all">Remove all files</button>
+          </div>
+          <p class="hint">
+            A file named like <code>cmdb_rel_ci.csv</code>, or one with <code>parent</code> and
+            <code>child</code> columns, is read as relationships. For other files the class comes
+            from a <code>sys_class_name</code> column, else from the file name.
+          </p>
+        </div>
+        <div>
+          <label class="field" for="as-of">Measure staleness as of</label>
+          <input id="as-of" type="date">
+          <label class="check"><input type="checkbox" id="csdm"> Run the optional CSDM alignment checks</label>
+          <details>
+            <summary>Optional settings as JSON (column mapping, thresholds, weights)</summary>
+            <textarea id="config" spellcheck="false" aria-label="Configuration JSON" placeholder='{"columns": {"name": "hostname"}, "staleness": {"days": {"default": 30}}}'></textarea>
+            <p class="hint">The same keys as the YAML file the command line accepts, written as JSON. Leave empty for the defaults.</p>
+          </details>
+        </div>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <div class="table-wrap" id="files-wrap" hidden>
+        <table id="files-table">
+          <thead><tr><th>File</th><th>Read as</th><th class="n">Rows</th><th><span class="sr">Remove</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="results" hidden aria-labelledby="result-heading">
+      <h2 id="result-heading">2. Scores</h2>
+      <div class="summary" id="summary"></div>
+      <div class="actions">
+        <button type="button" id="dl-csv">Download failing CIs (CSV)</button>
+        <button type="button" id="dl-json">Download JSON</button>
+        <button type="button" id="dl-md">Download Markdown</button>
+      </div>
+      <div id="warnings" class="warnings" hidden></div>
+
+      <h3>Dimensions</h3>
+      <div class="table-wrap"><table id="dim-table">
+        <thead><tr><th>Dimension</th><th class="n">Weight</th><th class="n">Score</th><th></th><th class="n">Items</th><th class="n">Failing</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+
+      <h3>Classes</h3>
+      <div class="table-wrap"><table id="class-table"><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="panel" id="failing-panel" hidden aria-labelledby="failing-heading">
+      <h2 id="failing-heading">3. Failing CIs</h2>
+      <div class="controls">
+        <label class="field inline">Dimension
+          <select id="f-dim"><option value="">All</option></select>
+        </label>
+        <label class="field inline">Severity
+          <select id="f-sev"><option value="">All</option><option>high</option><option>medium</option><option>low</option></select>
+        </label>
+        <label class="field inline">Search
+          <input id="f-text" type="text" placeholder="name, class or reason">
+        </label>
+      </div>
+      <p class="hint" id="f-count"></p>
+      <div class="table-wrap"><table id="failing-table">
+        <thead><tr><th class="n">Score</th><th>Name</th><th>Class</th><th>Issues</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+
+    <footer class="foot">
+      <p>
+        cmdbscore is open source (MIT). This page runs the same scoring rules as the Python package;
+        a test in the repository checks both give identical results on the sample.
+        Sample hosts, people and addresses are invented; addresses come from the reserved
+        documentation ranges.
+      </p>
+    </footer>
+  </div>
+  <script src="data.js"></script>
+  <script src="cmdbscore.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+{
+  "columns": {},
+  "relationship_columns": {
+    "parent": "parent",
+    "child": "child",
+    "type": "type"
+  },
+  "weights": {
+    "completeness": 25,
+    "duplicates": 20,
+    "staleness": 20,
+    "orphans": 15,
+    "correctness": 20,
+    "csdm": 10
+  },
+  "completeness": {
+    "weights": {
+      "required": 2,
+      "recommended": 1
+    },
+    "classes": {
+      "default": {
+        "required": [
+          "name",
+          "install_status"
+        ],
+        "recommended": [
+          "location",
+          "discovery_source"
+        ]
+      },
+      "cmdb_ci_server": {
+        "required": [
+          "name",
+          "ip_address",
+          "install_status",
+          "serial_number",
+          "os"
+        ],
+        "recommended": [
+          "manufacturer",
+          "model_id",
+          "location",
+          "dns_domain",
+          "environment"
+        ]
+      },
+      "cmdb_ci_computer": {
+        "required": [
+          "name",
+          "serial_number",
+          "install_status",
+          "manufacturer",
+          "model_id"
+        ],
+        "recommended": [
+          "mac_address",
+          "os",
+          "location"
+        ]
+      },
+      "cmdb_ci_service_business": {
+        "required": [
+          "name",
+          "install_status"
+        ],
+        "recommended": [
+          "owned_by"
+        ]
+      },
+      "cmdb_ci_service_technical": {
+        "required": [
+          "name",
+          "install_status"
+        ],
+        "recommended": [
+          "support_group"
+        ]
+      },
+      "cmdb_ci_service_auto": {
+        "required": [
+          "name",
+          "install_status"
+        ],
+        "recommended": [
+          "support_group",
+          "environment"
+        ]
+      },
+      "cmdb_ci_business_app": {
+        "required": [
+          "name",
+          "install_status"
+        ],
+        "recommended": [
+          "owned_by",
+          "support_group"
+        ]
+      }
+    }
+  },
+  "duplicates": {
+    "rules": [
+      "serial_number",
+      "mac_address",
+      "name_domain",
+      "fuzzy_name"
+    ],
+    "fuzzy_threshold": 0.9,
+    "fuzzy_min_length": 6,
+    "fuzzy_max_cis_per_class": 3000
+  },
+  "staleness": {
+    "fields": [
+      "last_discovered",
+      "sys_updated_on"
+    ],
+    "days": {
+      "default": 60,
+      "cmdb_ci_computer": 90
+    },
+    "skip_install_status": [
+      "retired"
+    ]
+  },
+  "orphans": {
+    "exempt_classes": []
+  },
+  "correctness": {
+    "allowed_install_status": [
+      "installed",
+      "on order",
+      "in maintenance",
+      "pending install",
+      "pending repair",
+      "in stock",
+      "in transit",
+      "absent",
+      "retired",
+      "missing",
+      "stolen",
+      "consumed",
+      "virtual",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "ownership": {
+      "fields": [
+        "owned_by",
+        "support_group",
+        "assigned_to"
+      ],
+      "min_filled": 1
+    },
+    "placeholder_names": [
+      "test",
+      "tbd",
+      "unknown",
+      "changeme",
+      "default",
+      "na",
+      "n/a",
+      "none",
+      "null",
+      "temp",
+      "tmp",
+      "new ci"
+    ],
+    "placeholder_serials": [
+      "unknown",
+      "n/a",
+      "na",
+      "none",
+      "null",
+      "tbd",
+      "-",
+      "--",
+      "not specified",
+      "default string",
+      "to be filled by o.e.m.",
+      "system serial number",
+      "serial number",
+      "not available",
+      "123456789",
+      "1234567890"
+    ]
+  },
+  "csdm": {
+    "enabled": false,
+    "classes": {
+      "business_service": [
+        "cmdb_ci_service_business"
+      ],
+      "technical_service": [
+        "cmdb_ci_service_technical"
+      ],
+      "application_service": [
+        "cmdb_ci_service_auto"
+      ],
+      "business_application": [
+        "cmdb_ci_business_app"
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cmdbscore"
+version = "0.1.0"
+description = "Score the health of a CMDB export: completeness, duplicates, staleness, orphans, correctness and optional CSDM alignment, with a list of failing CIs to fix."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Basha Shaik" }]
+keywords = [
+  "cmdb",
+  "data-quality",
+  "csdm",
+  "itam",
+  "itsm",
+  "configuration-items",
+  "data-governance",
+  "health-score",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Information Technology",
+  "Intended Audience :: System Administrators",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: System :: Systems Administration",
+  "Typing :: Typed",
+]
+dependencies = ["PyYAML>=6"]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "pytest-cov>=4", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://github.com/shaikbasha1437/cmdbscore"
+Source = "https://github.com/shaikbasha1437/cmdbscore"
+Issues = "https://github.com/shaikbasha1437/cmdbscore/issues"
+Changelog = "https://github.com/shaikbasha1437/cmdbscore/blob/main/CHANGELOG.md"
+Demo = "https://shaikbasha1437.github.io/cmdbscore/"
+
+[project.scripts]
+cmdbscore = "cmdbscore.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cmdbscore"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/cmdbscore", "tests", "examples", "scripts", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.coverage.run]
+source = ["cmdbscore"]
+branch = true
+omit = ["*/__main__.py"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true

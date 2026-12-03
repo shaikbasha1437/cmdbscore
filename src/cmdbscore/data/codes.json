@@ -1,0 +1,78 @@
+{
+  "missing_required": {
+    "dimension": "completeness", "severity": "high",
+    "remediation": "Populate the field from the source of truth, or fix the Discovery or integration that should set it."
+  },
+  "missing_recommended": {
+    "dimension": "completeness", "severity": "low",
+    "remediation": "Fill the field when the information is known; it is not required for this class."
+  },
+  "duplicate_serial": {
+    "dimension": "duplicates", "severity": "medium",
+    "remediation": "Compare the records, merge or retire the extra one, and check the identification rules that let both in."
+  },
+  "duplicate_mac": {
+    "dimension": "duplicates", "severity": "medium",
+    "remediation": "Check whether one record is a stale copy, or whether the MAC address was copied by mistake."
+  },
+  "duplicate_name_domain": {
+    "dimension": "duplicates", "severity": "medium",
+    "remediation": "Merge the records or rename one of them; two CIs of the same class should not share a name and domain."
+  },
+  "similar_name": {
+    "dimension": "duplicates", "severity": "low",
+    "remediation": "Review the pair; if they are the same asset under two spellings, merge them."
+  },
+  "stale": {
+    "dimension": "staleness", "severity": "medium",
+    "remediation": "Confirm the CI still exists, then fix its Discovery schedule or retire it."
+  },
+  "no_timestamp": {
+    "dimension": "staleness", "severity": "medium",
+    "remediation": "Record when the CI was last seen: a discovery date or an update date."
+  },
+  "no_relationships": {
+    "dimension": "orphans", "severity": "medium",
+    "remediation": "Link the CI to what it runs on, depends on or supports, or retire it if nothing uses it."
+  },
+  "dangling_relationship": {
+    "dimension": "orphans", "severity": "high",
+    "remediation": "Delete the relationship or restore the missing CI; check the export covers every class involved."
+  },
+  "self_relationship": {
+    "dimension": "orphans", "severity": "medium",
+    "remediation": "Delete the relationship; a CI cannot depend on itself."
+  },
+  "invalid_ip": {
+    "dimension": "correctness", "severity": "medium",
+    "remediation": "Correct the address, or clear it if it is a placeholder or a non-routable value."
+  },
+  "invalid_mac": {
+    "dimension": "correctness", "severity": "medium",
+    "remediation": "Correct the MAC address or clear it."
+  },
+  "unknown_install_status": {
+    "dimension": "correctness", "severity": "medium",
+    "remediation": "Set install_status to one of the allowed values for your instance."
+  },
+  "no_owner": {
+    "dimension": "correctness", "severity": "high",
+    "remediation": "Assign an owner, support group or assignee so someone is accountable for the CI."
+  },
+  "placeholder_name": {
+    "dimension": "correctness", "severity": "medium",
+    "remediation": "Rename the CI to its real hostname or asset name."
+  },
+  "placeholder_serial": {
+    "dimension": "correctness", "severity": "medium",
+    "remediation": "Replace the placeholder with the real serial number, or clear it."
+  },
+  "invalid_timestamp": {
+    "dimension": "correctness", "severity": "low",
+    "remediation": "Fix the date so it reads YYYY-MM-DD hh:mm:ss and is not in the future."
+  },
+  "csdm_unlinked": {
+    "dimension": "csdm", "severity": "medium",
+    "remediation": "Relate the service to the application services, applications or CIs that deliver it."
+  }
+}

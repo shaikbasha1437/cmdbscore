@@ -1,0 +1,219 @@
+{
+  "result": [
+    {
+      "sys_id": "5361460f71e901959e16eee0601f2c00",
+      "name": "Online Ordering",
+      "sys_class_name": "cmdb_ci_service_business",
+      "install_status": "Installed",
+      "environment": "Production",
+      "sys_updated_on": "2026-11-17 22:23:00",
+      "owned_by": {
+        "value": "f783cf5673fc0f12d882eff9d7be6a78",
+        "display_value": "Avery Stone"
+      },
+      "support_group": "Business Office"
+    },
+    {
+      "sys_id": "24a43401acc173f422567c30bbc3cf1a",
+      "name": "Management Reporting",
+      "sys_class_name": "cmdb_ci_service_business",
+      "install_status": "Installed",
+      "environment": "Production",
+      "sys_updated_on": "2026-11-14 06:14:00",
+      "owned_by": {
+        "value": "87505dc1ce29a5e836c8b76b69d48407",
+        "display_value": "Jordan Reyes"
+      },
+      "support_group": "Business Office"
+    },
+    {
+      "sys_id": "02eff843939e4df512f604a2f5c4b343",
+      "name": "Employee Workplace",
+      "sys_class_name": "cmdb_ci_service_business",
+      "install_status": "Installed",
+      "environment": "Production",
+      "sys_updated_on": "2026-11-24 12:54:00",
+      "owned_by": "",
+      "support_group": "Business Office"
+    },
+    {
+      "sys_id": "36da0317e4996ef629b0ee77271f573c",
+      "name": "Partner Portal",
+      "sys_class_name": "cmdb_ci_service_business",
+      "install_status": "Installed",
+      "environment": "Production",
+      "sys_updated_on": "2026-11-20 18:02:00",
+      "owned_by": {
+        "value": "0053d8a5b9f6f88e04ce8f1fadf62d13",
+        "display_value": "Morgan Ellis"
+      },
+      "support_group": "Business Office"
+    },
+    {
+      "sys_id": "993643094e6013a8f79d8d70c71ac2e9",
+      "name": "Web Hosting",
+      "sys_class_name": "cmdb_ci_service_technical",
+      "install_status": "Installed",
+      "environment": "Production",
+      "sys_updated_on": "2026-11-28 15:00:00",
+      "owned_by": {
+        "value": "c5fae629cf77bdbfc2987861b0cd7c9e",
+        "display_value": "Riley Chen"
+      },
+      "support_group": "Platform Ops"
+    },
+    {
+      "sys_id": "61d00b8c7a95dfbe6863ac2768efeca2",
+      "name": "Data Platform",
+      "sys_class_name": "cmdb_ci_service_technical",
+      "install_status": "Installed",
+      "environment": "Production",
+      "sys_updated_on": "2026-11-14 20:23:00",
+      "owned_by": {
+        "value": "869846a5ee4ba0a50427f1cff49f66ca",
+        "display_value": "Casey Brooks"
+      },
+      "support_group": "Data Engineering"
+    },
+    {
+      "sys_id": "3a6a37c9f403c5bf6bc7e8daabc1a767",
+      "name": "End User Computing",
+      "sys_class_name": "cmdb_ci_service_technical",
+      "install_status": "Installed",
+      "environment": "Production",
+      "sys_updated_on": "2026-11-23 21:27:00",
+      "owned_by": {
+        "value": "fea58af97e9a551a19a7baf7d63d9888",
+        "display_value": "Taylor Nguyen"
+      },
+      "support_group": "Service Desk"
+    },
+    {
+      "sys_id": "9c3912403893b0433853321a533cd957",
+      "name": "Legacy Batch Scheduling",
+      "sys_class_name": "cmdb_ci_service_technical",
+      "install_status": "Installed",
+      "environment": "Production",
+      "sys_updated_on": "2026-11-07 14:34:00",
+      "owned_by": {
+        "value": "9f80c19b33571e2e4b5b0556acf7d7d0",
+        "display_value": "Quinn Foster"
+      },
+      "support_group": "Platform Ops"
+    },
+    {
+      "sys_id": "04ab130f0722d16558356ffa925e5f76",
+      "name": "Customer Portal - Prod",
+      "sys_class_name": "cmdb_ci_service_auto",
+      "install_status": "Installed",
+      "environment": "Production",
+      "sys_updated_on": "2026-11-16 23:20:00",
+      "owned_by": {
+        "value": "e60534675cd124e2094f61be018f4215",
+        "display_value": "Rowan Patel"
+      },
+      "support_group": "Platform Ops"
+    },
+    {
+      "sys_id": "129c0d34efa16dae6d609c096e094866",
+      "name": "Order Processing - Prod",
+      "sys_class_name": "cmdb_ci_service_auto",
+      "install_status": "Installed",
+      "environment": "Production",
+      "sys_updated_on": "2026-11-05 08:29:00",
+      "owned_by": {
+        "value": "86a9ac8d7567de35056bbe164a82bd42",
+        "display_value": "Skyler Moore"
+      },
+      "support_group": "Integration Team"
+    },
+    {
+      "sys_id": "80024d2b1530974e3411cc6aec485931",
+      "name": "Reporting Engine - Prod",
+      "sys_class_name": "cmdb_ci_service_auto",
+      "install_status": "Installed",
+      "environment": "Production",
+      "sys_updated_on": "2026-11-27 02:18:00",
+      "owned_by": {
+        "value": "318486f1a896ee6c9351d430a779f094",
+        "display_value": "Devon Hayes"
+      },
+      "support_group": "Data Engineering"
+    },
+    {
+      "sys_id": "12c6eb3cc2b0eacb743e66cca0aa8f1f",
+      "name": "Endpoint Agent Platform",
+      "sys_class_name": "cmdb_ci_service_auto",
+      "install_status": "Installed",
+      "environment": "Production",
+      "sys_updated_on": "2026-11-15 18:22:00",
+      "owned_by": {
+        "value": "0898f3aff1c05fcbd1621e60bbae3bf5",
+        "display_value": "Taylor Nguyen"
+      },
+      "support_group": "Service Desk"
+    },
+    {
+      "sys_id": "66ec103effcd2a22d7ceaef3cd753bf4",
+      "name": "Archive Retrieval - Prod",
+      "sys_class_name": "cmdb_ci_service_auto",
+      "install_status": "Installed",
+      "environment": "Production",
+      "sys_updated_on": "2025-10-17 08:43:00",
+      "owned_by": {
+        "value": "8a1b86d92f69b962fcb17697a3e579e6",
+        "display_value": "Quinn Foster"
+      },
+      "support_group": ""
+    },
+    {
+      "sys_id": "5098d578f000ba5229043deb9b7fd233",
+      "name": "Order Management",
+      "sys_class_name": "cmdb_ci_business_app",
+      "install_status": "Installed",
+      "environment": "Production",
+      "sys_updated_on": "2026-11-13 21:28:00",
+      "owned_by": {
+        "value": "1dc0860c1e4079404a3b3c8e9121242c",
+        "display_value": "Avery Stone"
+      },
+      "support_group": "Platform Ops"
+    },
+    {
+      "sys_id": "dbfd6060d9c29bb69540772cd21e4a7e",
+      "name": "Analytics Suite",
+      "sys_class_name": "cmdb_ci_business_app",
+      "install_status": "Installed",
+      "environment": "Production",
+      "sys_updated_on": "2026-11-05 03:05:00",
+      "owned_by": {
+        "value": "abce7d08668b7c41a85f1bcc37e449fc",
+        "display_value": "Jordan Reyes"
+      },
+      "support_group": "Data Engineering"
+    },
+    {
+      "sys_id": "7be342d331473dcc9bdbbf10b4d72291",
+      "name": "Customer Portal App",
+      "sys_class_name": "cmdb_ci_business_app",
+      "install_status": "Installed",
+      "environment": "Production",
+      "sys_updated_on": "2026-11-11 10:26:00",
+      "owned_by": {
+        "value": "7cd12ff8f0b2d1bada37c09a791f38c0",
+        "display_value": "Rowan Patel"
+      },
+      "support_group": "Platform Ops"
+    },
+    {
+      "sys_id": "77e7dfb6384ad2ddaf7688517dbf39c7",
+      "name": "Legacy Ledger",
+      "sys_class_name": "cmdb_ci_business_app",
+      "install_status": "Installed",
+      "environment": "Production",
+      "sys_updated_on": "2026-11-17 08:57:00",
+      "owned_by": "",
+      "support_group": ""
+    }
+  ]
+}

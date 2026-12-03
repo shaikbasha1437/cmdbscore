@@ -1,0 +1,8 @@
+parent,child,type
+payments-api-01,payments-api-02,Depends on::Used by
+PAYMENTS-API-02,ledger-db-main,Depends on::Used by
+ledger-db-main,ledger-db-main2,Runs on::Runs
+batch-runner,edge-cache-01,Depends on::Used by
+batch-runner,ghost-host,Depends on::Used by
+,edge-cache-01,Depends on::Used by
+edge-cache-01,edge-cache-01,Depends on::Used by

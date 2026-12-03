@@ -1,0 +1,30 @@
+{
+  "columns": {
+    "name": "Hostname",
+    "sys_class_name": "Class",
+    "serial_number": "Serial",
+    "ip_address": "IP",
+    "mac_address": "MAC",
+    "install_status": "Status",
+    "last_discovered": "Last Seen",
+    "owned_by": "Owner",
+    "support_group": "Group",
+    "dns_domain": "Domain",
+    "environment": "Svc Tier"
+  },
+  "weights": { "completeness": 30, "duplicates": 10, "staleness": 25, "orphans": 10, "correctness": 25, "csdm": 5 },
+  "completeness": {
+    "classes": {
+      "default": { "required": ["name", "install_status", "owned_by"], "recommended": ["environment"] },
+      "database": { "required": ["name", "serial_number", "support_group"], "recommended": [] }
+    }
+  },
+  "duplicates": { "fuzzy_threshold": 0.85 },
+  "staleness": { "fields": ["last_discovered"], "days": { "default": 20, "database": 400 }, "skip_install_status": ["retired", "decom"] },
+  "orphans": { "exempt_classes": ["Database"] },
+  "correctness": {
+    "allowed_install_status": ["live", "decom", "retired"],
+    "ownership": { "fields": ["owned_by", "support_group"], "min_filled": 2 }
+  },
+  "csdm": { "enabled": true, "classes": { "business_service": ["linux server"], "application_service": ["database"] } }
+}
