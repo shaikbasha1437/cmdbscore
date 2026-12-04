@@ -1,5 +1,7 @@
 # cmdbscore
 
+[![PyPI](https://img.shields.io/pypi/v/cmdbscore)](https://pypi.org/project/cmdbscore/)
+
 Score the health of a CMDB export and get a list of the records to fix.
 
 cmdbscore reads CSV or JSON exports of configuration items (for example the `cmdb_ci_server` and `cmdb_ci_computer` tables of a ServiceNow-style CMDB) plus an optional relationships export, and scores six things: **completeness**, **duplicates**, **staleness**, **orphans**, **correctness** and, optionally, **CSDM alignment**. You get an overall score, a score per dimension and per class, a terminal table, JSON, Markdown, a self-contained HTML report, and a CSV with one row per failing CI and reason so the clean-up can be worked through in a spreadsheet. It exits non-zero below a threshold so a pipeline can stop when data quality slips.
@@ -13,6 +15,12 @@ It runs on the Python standard library plus PyYAML, never connects to any instan
 ## Install
 
 Python 3.9 or newer is required.
+
+```sh
+pip install cmdbscore
+```
+
+To install from the repository instead:
 
 ```sh
 pip install git+https://github.com/shaikbasha1437/cmdbscore.git
@@ -208,7 +216,7 @@ Severity is `high` (missing required field, no owner, dangling relationship), `m
 ### In GitHub Actions
 
 ```yaml
-- run: pip install git+https://github.com/shaikbasha1437/cmdbscore.git
+- run: pip install cmdbscore
 - run: |
     cmdbscore score exports/ --as-of "$(date -u +%F)" \
       --markdown health.md --failing-csv fix-list.csv \
